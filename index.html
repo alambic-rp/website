@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alambic RP – Relations publiques & communication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bronze: #c9823b;
+    --terre: #5b442a;
+    --foret: #294620;
+    --pierre: #b6c3cb;
+    --sable: #e1dbc6;
+    --sable-light: #f0ece0;
+    --encre: #1e160a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--sable-light);
+    color: var(--encre);
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--terre);
+    padding: 2rem 2rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 120%, rgba(201,130,59,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .logo-wrap {
+    display: inline-block;
+    width: min(320px, 60vw);
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .hero-img {
+    display: block;
+    width: min(640px, 90vw);
+    margin: 0 auto;
+    opacity: 0.92;
+    position: relative;
+    z-index: 1;
+    /* make the white background blend with the dark header */
+    mix-blend-mode: luminosity;
+    filter: invert(1) brightness(0.75);
+  }
+
+  /* ── TAGLINE BAND ── */
+  .tagline-band {
+    background: var(--bronze);
+    color: #fff;
+    text-align: center;
+    padding: 1rem 2rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    padding: 4rem 0 3rem;
+    border-bottom: 1px solid var(--sable);
+  }
+
+  .intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--terre);
+    margin-bottom: 1.5rem;
+  }
+
+  .intro p {
+    font-size: 1.05rem;
+    color: #3a2e1e;
+    max-width: 680px;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--sable);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .service-card {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .service-icon {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    /* make white-bg PNGs blend nicely */
+    mix-blend-mode: multiply;
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--terre);
+    margin-bottom: 0.4rem;
+  }
+
+  .service-card p {
+    font-size: 0.93rem;
+    color: #4a3a28;
+    line-height: 1.6;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--sable);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 600px) {
+    .about { grid-template-columns: 1fr; }
+    .about-img { display: none; }
+  }
+
+  .about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+    font-weight: 600;
+    color: var(--terre);
+    margin-bottom: 1.25rem;
+  }
+
+  .about-lead {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--encre);
+    margin-bottom: 1rem;
+  }
+
+  .about p + p { margin-top: 0.85rem; }
+
+  .about p {
+    font-size: 0.95rem;
+    color: #3a2e1e;
+  }
+
+  .about-img {
+    width: 200px;
+    flex-shrink: 0;
+    mix-blend-mode: multiply;
+    opacity: 0.88;
+  }
+
+  /* portrait placeholder */
+  .portrait-placeholder {
+    width: 180px;
+    height: 220px;
+    background: var(--sable);
+    border: 2px dashed var(--pierre);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--pierre);
+    text-align: center;
+    padding: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 3.5rem 0 1.5rem;
+    text-align: center;
+  }
+
+  .contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+    font-weight: 600;
+    color: var(--terre);
+    margin-bottom: 0.75rem;
+  }
+
+  .contact p {
+    font-size: 0.95rem;
+    color: #4a3a28;
+  }
+
+  .contact-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.8rem 2.2rem;
+    background: var(--bronze);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: background 0.2s ease;
+  }
+
+  .contact-link:hover { background: var(--terre); }
+
+  .linkedin-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--bronze);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .linkedin-link:hover { border-color: var(--bronze); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--terre);
+    color: var(--sable);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.82rem;
+    line-height: 1.8;
+  }
+
+  footer a { color: var(--bronze); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── ORNAMENT ── */
+  .ornament {
+    text-align: center;
+    color: var(--bronze);
+    font-size: 1.4rem;
+    letter-spacing: 0.5em;
+    padding: 1.5rem 0 0.5rem;
+    opacity: 0.55;
+    user-select: none;
+  }
+
+  /* ── FADE IN ── */
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <img src="alambic-rp-logo-neg.svg" alt="Alambic RP">
+  </div>
+  <img class="hero-img" src="hero-illustration.png" alt="">
+</header>
+
+<div class="tagline-band">
+  Relations publiques &amp; communication — élixirs &amp; potions
+</div>
+
+<main>
+
+  <section class="intro fade-in">
+    <h2>«&#8202;Une sorte de science, mais avec une part de magie&#8202;»</h2>
+    <p>Il y a un peu d'alchimie dans les RP et la communication. C'est une histoire de recettes et d'instinct, de patience et de tâtonnements, de recherche de l'essentiel et de dosage délicat.</p>
+    <div class="ornament">— ✦ —</div>
+    <p style="margin-top:1.25rem">Mon métier a beaucoup de points communs avec un alambic. Je prends des infos, des connaissances, des idées, des tendances et des insights un peu partout. Je laisse infuser un moment et ensuite je mets à chauffer doucement pour ne garder que ce qui a de la valeur et qui peut provoquer l'effet voulu.</p>
+  </section>
+
+  <section class="services fade-in">
+    <div class="services-grid">
+
+      <div class="service-card">
+        <img class="service-icon" src="icon-strategy.png" alt="">
+        <div>
+          <h3>Stratégie et impact</h3>
+          <p>Réfléchir avant d'agir, communiquer à bon escient, viser des résultats tangibles. Quel que soit le projet, je mets mes compétences à l'œuvre pour vous permettre d'obtenir un impact mesurable.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img class="service-icon" src="icon-identity.png" alt="">
+        <div>
+          <h3>Identité et tonalité</h3>
+          <p>Savoir qui on est, c'est la seule manière de décider quel visage montrer. Après avoir exploré la personnalité profonde de votre marque, je vous aide à définir la tonalité qui lui correspond.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img class="service-icon" src="icon-story.png" alt="">
+        <div>
+          <h3>Storytelling et contenu</h3>
+          <p>Écouter des managers énoncer des platitudes ou vibrer grâce à Game of Thrones ou un roman de SF? J'ai choisi de m'inspirer des meilleures pratiques du storytelling pour enthousiasmer vos publics.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img class="service-icon" src="icon-auto.png" alt="">
+        <div>
+          <h3>Automatisation et AI</h3>
+          <p>La technologie n'est pas ma religion, mais il existe une foule d'outils très utiles pour travailler mieux. Évitez les copier-coller, libérez votre charge mentale et gardez votre énergie pour ce qui compte vraiment.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="about fade-in">
+    <div>
+      <h2>Qui est derrière Alambic RP?</h2>
+      <p class="about-lead">Je m'appelle Romain Pittet. Il y a 25 ans, j'ai quitté une prometteuse carrière d'avocat pour travailler dans la communication et les RP.</p>
+      <p>Mon parcours en agence et côté client m'a permis d'avoir une expérience concrète dans toutes les facettes qui composent notre beau métier. En particulier la création de contenu, le digital sous toutes ses formes, le branding, mais aussi des incursions du côté obscur: marketing et publicité.</p>
+      <p>Depuis 2020, je propose mon expertise en tant que consultant freelance. Titulaire du brevet fédéral de spécialiste en relations publiques, je porte le titre de Certified PR &amp; Communication Expert SAQ et je suis inscrit au registre professionnel de PR Suisse. J'ai été pendant 6 ans le coprésident de la Société romande de relations publiques (SRRP). Et depuis 2025, je mène mes activités sous le nom de Alambic RP.</p>
+      <p style="margin-top:1rem"><a href="https://www.linkedin.com/in/romainpittet/" class="linkedin-link">→ Mon profil sur LinkedIn</a></p>
+    </div>
+    <img class="about-img" src="alchemist-bust.png" alt="Alambic RP">
+  </section>
+
+  <section class="contact fade-in">
+    <h2>Envie d'en savoir plus?</h2>
+    <p>Discutons de votre projet autour d'un bon élixir.</p>
+    <a href="mailto:romain@alambic-rp.ch" class="contact-link">romain@alambic-rp.ch</a>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Alambic RP Sàrl</strong><br>
+  Avenue des Mousquines 14 — 1005 Lausanne<br>
+  <a href="mailto:romain@alambic-rp.ch">romain@alambic-rp.ch</a>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
